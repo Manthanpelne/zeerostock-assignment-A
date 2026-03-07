@@ -6,7 +6,7 @@ A high-performance inventory search tool built with the **MERN** stack (MongoDB,
 
 ## Links
  1. **Netlify Link** - https://symphonious-figolla-bae02b.netlify.app/
- 2. **PORT** - 
+ 2. **GITHUB Link** -  https://github.com/Manthanpelne/zeerostock-assignment-A
 
 
 ## 🔍 Search Logic Explanation

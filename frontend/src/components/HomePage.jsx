@@ -24,7 +24,7 @@ const HomePage = () => {
     setError(''); 
     setLoading(true)
     try {
-      const { data } = await axios.get('http://localhost:5000/api/search', { 
+      const { data } = await axios.get('https://zeerostock-assignment-a.onrender.com/api/search', { 
         params: currentFilters 
       });
       setProducts(data);
