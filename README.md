@@ -51,7 +51,7 @@ In a production environment with massive data, I would implement **Compound Inde
 * **Empty queries:** Returning all results when no filters are applied.
 * **Clean input queries:** Stripping empty strings from the URL to keep API requests clean.
 * **No matches:** A dedicated "No results found" UI state.
-* **Case sensitivity:** Ensuring "SAFETY" and "safety" with identical results for clean user experience.
+* **Case insensitivity:** Ensuring "SAFETY" and "safety" with identical results for clean user experience.
 
 ---
 
