@@ -12,22 +12,22 @@ router.get('/search', async (req, res) => {
         filters.name = { $regex: q, $options: 'i' };
     }
 
-    // Category Filter
+    // category filter
     if (category){ 
         filters.category = category
     }
 
-    // Price Range Logic
-    if (minPrice || maxPrice) {
-      filters.price = {};
-      if (minPrice) filters.price.$gte = Number(minPrice);
-      if (maxPrice) filters.price.$lte = Number(maxPrice);
-      
-      // Edge Case: Invalid Price Range
-      if (Number(minPrice) > Number(maxPrice)) {
-        return res.status(400).json({ message: "Min price cannot exceed Max price" });
-      }
-    }
+// Price Range Logic edge case handling
+if (minPrice || maxPrice) {
+  filters.price = {};
+  if (minPrice) filters.price.$gte = Number(minPrice);
+  if (maxPrice) filters.price.$lte = Number(maxPrice);
+  
+  // will only validate range if BOTH values exist and are valid numbers
+  if (minPrice && maxPrice && Number(minPrice) > Number(maxPrice)) {
+    return res.status(400).json({ message: "Min price cannot exceed Max price" });
+  }
+}
 
     const results = await Product.find(filters);
     res.json(results);
